@@ -21,7 +21,7 @@ async def parse_document(file: UploadFile) -> str:
             for page in pdf_reader.pages:
                 page_text = page.extract_text()
                 if page_text:
-                    content += page_text + "\\n"
+                    content += page_text + "\n"
         except Exception as e:
             print(f"Error parsing PDF: {e}")
             return "Error: Could not parse the PDF file."
@@ -30,7 +30,7 @@ async def parse_document(file: UploadFile) -> str:
         try:
             document = docx.Document(file_stream)
             for para in document.paragraphs:
-                content += para.text + '\\n'
+                content += para.text + '\n'
         except Exception as e:
             print(f"Error parsing DOCX: {e}")
             return "Error: Could not parse the DOCX file."
